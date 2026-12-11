@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CH10～CH12 CSS 完整練習</title>
+
+<style>
+
+/* =====================================
+   基本設定
+===================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 24px;
+    color: #243447;
+    background-color: #f5f7fa;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    margin-top: 40px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #7895a5;
+}
+
+h3 {
+    margin-top: 25px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   第 1 題 CH10：漸層與表格
+   範例 1、2、3
+===================================== */
+
+/* 三個 Header 共用設定 */
+.gradient-header {
+    padding: 16px;
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* 範例 1：藍色漸層 */
+.gradient1 {
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+/* 範例 2：綠色漸層 */
+.gradient2 {
+    background: linear-gradient(to right, #11998e, #38ef7d);
+}
+
+/* 範例 3：紫色漸層 */
+.gradient3 {
+    background: linear-gradient(to right, #667eea, #764ba2);
+}
+
+/* 表格共用設定 */
+table {
+    width: 100%;
+    max-width: 600px;
+
+    /* 合併表格框線 */
+    border-collapse: collapse;
+
+    margin-bottom: 25px;
+    background-color: white;
+}
+
+/* 表格儲存格 */
+th, td {
+    border: 1px solid #75889a;
+    padding: 10px;
+    text-align: center;
+}
+
+/* 表頭背景 */
+th {
+    background-color: #d6eaf8;
+    color: #243447;
+}
+
+/* 其他表頭顏色 */
+.table-green th {
+    background-color: #b8e6ce;
+}
+
+.table-purple th {
+    background-color: #ddd1f5;
+}
+
+
+/* =====================================
+   第 2 題 CH11：Grid 三欄排版
+   範例 1、2、3
+===================================== */
+
+/* Grid 共用設定 */
+.grid-container {
+    display: grid;
+
+    /* 平均分成三欄 */
+    grid-template-columns: repeat(3, 1fr);
+
+    /* 區塊間距 */
+    gap: 20px;
+
+    background-color: #edf3f7;
+    padding: 12px;
+    margin-bottom: 25px;
+}
+
+/* 卡片設定 */
+.grid-card {
+    background-color: #c9e7ee;
+    border: 1px solid #7895a5;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* 範例 1：藍色作品卡片 */
+.grid1 .grid-card {
+    background-color: #c9e7ee;
+}
+
+/* 範例 2：橘色商品卡片 */
+.grid2 .grid-card {
+    background-color: #ffe0b2;
+}
+
+/* 範例 3：綠色活動卡片 */
+.grid3 .grid-card {
+    background-color: #c8e6c9;
+}
+
+
+/* =====================================
+   第 3 題 CH12：Hover 互動卡片
+   範例 1、2、3
+===================================== */
+
+/* 卡片共用設定 */
+.hover-card {
+    width: 200px;
+    margin: 30px;
+    padding: 20px;
+    background-color: #c9e7ee;
+    border-radius: 10px;
+    text-align: center;
+
+    /* 平滑轉場 */
+    transition: all 0.3s ease;
+}
+
+/* 範例 1：向上移動、放大 */
+.hover1:hover {
+    transform: translateY(-10px) scale(1.1);
+}
+
+/* 範例 2：旋轉 */
+.hover2:hover {
+    transform: rotate(8deg) scale(1.1);
+}
+
+/* 範例 3：向右移動 */
+.hover3:hover {
+    transform: translateX(30px);
+}
+
+
+/* =====================================
+   第 4 題 CH12：RWD 響應式排版
+   範例 1、2、3
+===================================== */
+
+/* 響應式容器共用設定 */
+.responsive-container {
+    display: grid;
+
+    /* 電腦版三欄 */
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+/* 響應式卡片 */
+.responsive-card {
+    background-color: #c9e7ee;
+    padding: 20px;
+    border: 1px solid #7895a5;
+    text-align: center;
+}
+
+/* 範例 1：600px 以下變一欄 */
+@media (max-width: 600px) {
+    .responsive1 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 範例 2：500px 以下變一欄 */
+@media (max-width: 500px) {
+    .responsive2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 範例 3：400px 以下變一欄 */
+@media (max-width: 400px) {
+    .responsive3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   頁尾
+===================================== */
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    background-color: #243447;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>CH10～CH12 CSS 完整練習</h1>
+
+<p>CSS 四大題，每題三個範例，共十二個練習。</p>
+
+
+<!-- =====================================
+     第 1 題：活動場次表 CH10
+===================================== -->
+
+<section>
+
+<h2>第 1 題：活動場次表 CH10</h2>
+
+<p>練習：linear-gradient、border-collapse、background-color。</p>
+
+
+<h3>範例 1：藍色漸層</h3>
+
+<header class="gradient-header gradient1">
+    <h2>校園科技成果展</h2>
+    <p>歡迎參加科技成果展！</p>
+</header>
+
+<table>
+    <tr>
+        <th>時間</th>
+        <th>活動</th>
+        <th>地點</th>
+    </tr>
+    <tr>
+        <td>10:00</td>
+        <td>專題展示</td>
+        <td>A101</td>
+    </tr>
+    <tr>
+        <td>11:00</td>
+        <td>成果分享</td>
+        <td>A102</td>
+    </tr>
+</table>
+
+
+
+
+
+
+
+</section>
+
+
+<!-- =====================================
+     第 2 題：三欄作品展示 CH11
+===================================== -->
+
+<section>
+
+<h2>第 2 題：三欄作品展示 CH11</h2>
+
+<p>練習：display: grid、grid-template-columns、gap。</p>
+
+
+<h3>範例 1：作品展示</h3>
+
+<div class="grid-container grid1">
+
+    <div class="grid-card">
+        作品 A<br>船舶辨識
+    </div>
+
+    <div class="grid-card">
+        作品 B<br>智慧港灣
+    </div>
+
+    <div class="grid-card">
+        作品 C<br>網頁設計
+    </div>
+
+</div>
+
+
+<h3>範例 2：商品展示</h3>
+
+<div class="grid-container grid2">
+
+    <div class="grid-card">
+        商品 A<br>手機
+    </div>
+
+    <div class="grid-card">
+        商品 B<br>筆記型電腦
+    </div>
+
+    <div class="grid-card">
+        商品 C<br>平板
+    </div>
+
+</div>
+
+
+<h3>範例 3：活動展示</h3>
+
+<div class="grid-container grid3">
+
+    <div class="grid-card">
+        活動 A<br>運動會
+    </div>
+
+    <div class="grid-card">
+        活動 B<br>園遊會
+    </div>
+
+    <div class="grid-card">
+        活動 C<br>成果展
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================
+     第 3 題：互動卡片 CH12
+===================================== -->
+
+<section>
+
+<h2>第 3 題：互動卡片 CH12</h2>
+
+<p>練習：hover、transform、transition。</p>
+
+<p>將滑鼠移到卡片上，觀察動畫效果。</p>
+
+
+<h3>範例 1：向上移動並放大</h3>
+
+<div class="hover-card hover1">
+    海洋科技專題
+</div>
+
+
+<h3>範例 2：旋轉並放大</h3>
+
+<div class="hover-card hover2">
+    智慧港灣設計
+</div>
+
+
+<h3>範例 3：向右移動</h3>
+
+<div class="hover-card hover3">
+    網頁設計作品
+</div>
+
+</section>
+
+
+<!-- =====================================
+     第 4 題：手機版響應式排版 CH12
+===================================== -->
+
+<section>
+
+<h2>第 4 題：手機版響應式排版 CH12</h2>
+
+<p>練習：@media、max-width、grid-template-columns。</p>
+
+<p>電腦版都是三欄，縮小到指定寬度以下就變成一欄。</p>
+
+
+<h3>範例 1：600px 以下變一欄</h3>
+
+<div class="responsive-container responsive1">
+
+    <div class="responsive-card">活動介紹</div>
+    <div class="responsive-card">活動場次</div>
+    <div class="responsive-card">聯絡資訊</div>
+
+</div>
+
+
+<h3>範例 2：500px 以下變一欄</h3>
+
+<div class="responsive-container responsive2">
+
+    <div class="responsive-card">商品 A</div>
+    <div class="responsive-card">商品 B</div>
+    <div class="responsive-card">商品 C</div>
+
+</div>
+
+
+<h3>範例 3：400px 以下變一欄</h3>
+
+<div class="responsive-container responsive3">
+
+    <div class="responsive-card">作品 A</div>
+    <div class="responsive-card">作品 B</div>
+    <div class="responsive-card">作品 C</div>
+
+</div>
+
+</section>
+
+
+<footer>
+    CH10～CH12 CSS 獨立實作練習
+</footer>
+
+</body>
+</html>
